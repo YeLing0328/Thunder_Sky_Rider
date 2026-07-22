@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><style>
+.title{font:700 34px 'Microsoft YaHei';fill:#102a43}.sub{font:18px 'Microsoft YaHei';fill:#486581}.head{font:700 23px 'Microsoft YaHei';fill:#102a43}.io{font:17px Consolas,'Microsoft YaHei';fill:#102a43}.note{font:16px 'Microsoft YaHei';fill:#334e68}.box{fill:#fff;stroke:#486581;stroke-width:2.5;rx:17}.mcu{fill:#e8f4ff;stroke:#1479c9;stroke-width:4;rx:22}.vision{fill:#f3e5f5;stroke:#7b1fa2;stroke-width:3;rx:17}.servo{fill:#f1f8e9;stroke:#558b2f;stroke-width:3;rx:17}.motor{fill:#fff3e0;stroke:#ef6c00;stroke-width:3;rx:17}.warn{fill:#fff8e1;stroke:#f9a825;stroke-width:2;rx:12}.sig{stroke:#1565c0;stroke-width:4;fill:none}.uart{stroke:#7b1fa2;stroke-width:4;fill:none}.pwr{stroke:#d32f2f;stroke-width:4;fill:none}.gnd{stroke:#263238;stroke-width:4;fill:none}.mot{stroke:#ef6c00;stroke-width:5;fill:none}.dash{stroke-dasharray:9 7}.pin{fill:#fff;stroke:#90a4ae;stroke-width:1.4;rx:6}
+</style></defs>
+<rect width="1600" height="1000" fill="#f7fafc"/>
+<text x="800" y="52" text-anchor="middle" class="title">视觉云台自测模式逐根接线图</text>
+<text x="800" y="84" text-anchor="middle" class="sub">Car-Vision-Gimbal-Self-Test　|　紫色=UART　蓝色=控制信号　红色=电源　黑色=公共地</text>
+
+<rect x="560" y="125" width="480" height="735" class="mcu"/>
+<text x="800" y="166" text-anchor="middle" class="head">MSPM0G3507 主控板</text>
+<text x="800" y="195" text-anchor="middle" class="note">视觉串口 115200 8N1 · 云台 PWM 50 Hz · GPIO 3.3 V</text>
+
+<g class="io">
+<rect x="590" y="240" width="195" height="34" class="pin"/><text x="603" y="263">PB16 UART2_RX</text>
+<rect x="590" y="282" width="195" height="34" class="pin"/><text x="603" y="305">PB15 UART2_TX</text>
+<rect x="590" y="355" width="195" height="34" class="pin"/><text x="603" y="378">PB14 PAN PWM</text>
+<rect x="590" y="397" width="195" height="34" class="pin"/><text x="603" y="420">PA7 TILT PWM</text>
+<rect x="590" y="490" width="195" height="34" class="pin"/><text x="603" y="513">PB17 K3 STOP</text>
+<rect x="590" y="532" width="195" height="34" class="pin"/><text x="603" y="555">PB18 K4 START</text>
+
+<rect x="815" y="240" width="195" height="34" class="pin"/><text x="828" y="263">PB10 LR PWM</text>
+<rect x="815" y="282" width="195" height="34" class="pin"/><text x="828" y="305">PB6/PB7 LR DIR</text>
+<rect x="815" y="324" width="195" height="34" class="pin"/><text x="828" y="347">PB2/PB3 LR ENC</text>
+<rect x="815" y="397" width="195" height="34" class="pin"/><text x="828" y="420">PB11 RR PWM</text>
+<rect x="815" y="439" width="195" height="34" class="pin"/><text x="828" y="462">PB8/PB9 RR DIR</text>
+<rect x="815" y="481" width="195" height="34" class="pin"/><text x="828" y="504">PB20/PA22 RR ENC</text>
+</g>
+
+<rect x="625" y="650" width="350" height="115" class="box"/>
+<text x="800" y="687" text-anchor="middle" class="head">主控电源端</text>
+<text x="800" y="728" text-anchor="middle" class="io">3V3　5V/USB　GND</text>
+<text x="800" y="752" text-anchor="middle" class="note">主控 3V3 只供逻辑，禁止给舵机供电</text>
+
+<!-- Vision -->
+<rect x="40" y="145" width="400" height="285" class="vision"/>
+<text x="240" y="186" text-anchor="middle" class="head">MaixCam 视觉板</text>
+<text x="70" y="235" class="io">A16 / UART0_TX ──→ PB16 / RX</text>
+<text x="70" y="280" class="io">A17 / UART0_RX ←── PB15 / TX</text>
+<text x="70" y="325" class="io">GND ────────────── GND</text>
+<text x="70" y="370" class="io">供电 ─→ 按视觉板规格供电</text>
+<text x="70" y="405" class="note">仅连接 3.3 V TTL UART，不能接 RS-232</text>
+<path d="M440 248 H590" class="uart"/><path d="M440 292 H590" class="uart"/>
+
+<!-- Gimbal -->
+<rect x="35" y="475" width="420" height="360" class="servo"/>
+<text x="245" y="515" text-anchor="middle" class="head">WHEELTEC 二自由度云台</text>
+<text x="65" y="565" class="io">水平 360°舵机信号 → PB14</text>
+<text x="65" y="610" class="io">俯仰位置舵机信号 → PA7</text>
+<text x="65" y="665" class="io">红线 → 独立 5～6 V 舵机电源正极</text>
+<text x="65" y="710" class="io">黑/棕线 → 舵机电源负极</text>
+<text x="65" y="755" class="io">舵机电源负极 → 主控 GND</text>
+<text x="65" y="800" class="note">水平：视觉闭环速度控制；俯仰：位置控制</text>
+<path d="M455 570 H520 V372 H590" class="sig"/><path d="M455 615 H535 V414 H590" class="sig"/>
+
+<!-- TB6612 -->
+<rect x="1150" y="135" width="405" height="470" class="motor"/>
+<text x="1352" y="175" text-anchor="middle" class="head">TB6612 双路电机驱动</text>
+<text x="1180" y="225" class="io">PWMB → PB10　BIN1/BIN2 → PB6/PB7</text>
+<text x="1180" y="270" class="io">PWMA → PB11　AIN1/AIN2 → PB8/PB9</text>
+<text x="1180" y="325" class="io">VCC → 主控 3V3</text>
+<text x="1180" y="370" class="io">STBY → 主控 3V3（必须拉高）</text>
+<text x="1180" y="415" class="io">VM → 电机电池正极</text>
+<text x="1180" y="460" class="io">GND → 电池负极 + 主控 GND</text>
+<text x="1180" y="515" class="io">B01/B02 → 左后 LR 电机</text>
+<text x="1180" y="560" class="io">A01/A02 → 右后 RR 电机</text>
+<path d="M1010 257 H1150 M1010 299 H1110 V245 H1150 M1010 414 H1150 M1010 456 H1110 V290 H1150" class="sig"/>
+
+<!-- wheels -->
+<rect x="1110" y="655" width="215" height="190" class="box"/>
+<text x="1217" y="695" text-anchor="middle" class="head">左后 LR</text>
+<text x="1135" y="738" class="io">电机 ← B01/B02</text><text x="1135" y="778" class="io">编码 A → PB2</text><text x="1135" y="818" class="io">编码 B → PB3</text>
+<rect x="1340" y="655" width="215" height="190" class="box"/>
+<text x="1447" y="695" text-anchor="middle" class="head">右后 RR</text>
+<text x="1365" y="738" class="io">电机 ← A01/A02</text><text x="1365" y="778" class="io">编码 A → PB20</text><text x="1365" y="818" class="io">编码 B → PA22</text>
+<path d="M1250 605 V655 M1450 605 V655" class="mot"/>
+<path d="M1110 790 H1065 V341 H1010 M1340 800 H1065 V498 H1010" class="sig dash"/>
+
+<!-- keys -->
+<rect x="485" y="880" width="630" height="76" class="box"/>
+<text x="800" y="910" text-anchor="middle" class="head">按键：K3 紧急停止 PB17 ↔ 按键 ↔ GND　　K4 启动 PB18 ↔ 按键 ↔ GND</text>
+<text x="800" y="940" text-anchor="middle" class="note">倒计时和运行期间 K3 均有效；按键低电平有效</text>
+
+<path d="M35 865 H1555" class="gnd"/><text x="800" y="985" text-anchor="middle" class="io">公共 GND：主控、MaixCam、舵机电源、TB6612、电池负极、编码器必须全部共地</text>
+<path d="M800 765 V865 M245 835 V865 M1350 605 V865" class="gnd"/>
+
+<rect x="470" y="785" width="575" height="66" class="warn"/>
+<text x="757" y="812" text-anchor="middle" class="note">⚠ PB14 在该独立 Target 中是水平舵机 PWM，不再作为 IMU CS</text>
+<text x="757" y="839" text-anchor="middle" class="note">首次通电拆下负载或松开摇臂，验证 1500 µs 中性与机械限位</text>
+</svg>

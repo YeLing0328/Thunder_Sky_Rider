@@ -1,0 +1,4 @@
+interface:
+  display_name: "电赛M0稳定模式1/2"
+  short_description: "保护二十四电赛M0稳定模式一和模式二基线逻辑避免被误改"
+  default_prompt: "Use $diansai-m0-stable-mode12-cn when writing later modes for 24diansai-M0 while keeping stable Mode1/Mode2 unchanged."

@@ -1,0 +1,14 @@
+﻿build/
+devel/
+install/
+log/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.zip
+*.tar.gz
+*.bag
+*.mp4
+*.onnx
+*.pth

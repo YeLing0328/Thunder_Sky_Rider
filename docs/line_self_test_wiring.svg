@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      .title{font:700 34px 'Microsoft YaHei',sans-serif;fill:#102a43}.sub{font:18px 'Microsoft YaHei',sans-serif;fill:#486581}
+      .box{fill:#fff;stroke:#334e68;stroke-width:3;rx:18}.mcu{fill:#e8f4ff;stroke:#1479c9;stroke-width:4;rx:22}
+      .sensor{fill:#f1f8e9;stroke:#558b2f;stroke-width:3;rx:18}.motor{fill:#fff3e0;stroke:#ef6c00;stroke-width:3;rx:18}
+      .io{font:18px Consolas,'Microsoft YaHei',sans-serif;fill:#102a43}.head{font:700 24px 'Microsoft YaHei',sans-serif;fill:#102a43}
+      .note{font:17px 'Microsoft YaHei',sans-serif;fill:#243b53}.small{font:15px 'Microsoft YaHei',sans-serif;fill:#486581}
+      .sig{stroke:#1565c0;stroke-width:4;fill:none}.pwr{stroke:#d32f2f;stroke-width:4;fill:none}.gnd{stroke:#263238;stroke-width:4;fill:none}
+      .mot{stroke:#ef6c00;stroke-width:5;fill:none}.dash{stroke-dasharray:10 8}.pin{fill:#fff;stroke:#90a4ae;stroke-width:1.5;rx:6}
+    </style>
+    <marker id="arrowB" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#1565c0"/></marker>
+    <marker id="arrowO" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#ef6c00"/></marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f7fafc"/>
+  <text x="800" y="55" text-anchor="middle" class="title">循迹自测赛题逐根接线模式（MSPM0G3507）</text>
+  <text x="800" y="88" text-anchor="middle" class="sub">按端子名称逐根连接　|　蓝色=信号　红色=电源　黑色=GND　橙色=电机功率线</text>
+
+  <!-- MCU -->
+  <rect x="565" y="135" width="470" height="700" class="mcu"/>
+  <text x="800" y="178" text-anchor="middle" class="head">MSPM0G3507 主控板</text>
+  <text x="800" y="208" text-anchor="middle" class="small">3.3 V GPIO，不允许外部信号超过 3.3 V</text>
+
+  <g class="io">
+    <rect x="590" y="245" width="190" height="34" class="pin"/><text x="603" y="268">PA23  灰度 A0</text>
+    <rect x="590" y="287" width="190" height="34" class="pin"/><text x="603" y="310">PB24  灰度 A1</text>
+    <rect x="590" y="329" width="190" height="34" class="pin"/><text x="603" y="352">PB23  灰度 A2</text>
+    <rect x="590" y="371" width="190" height="34" class="pin"/><text x="603" y="394">PA24  ADC AO</text>
+
+    <rect x="820" y="245" width="190" height="34" class="pin"/><text x="833" y="268">PB10  LR PWM</text>
+    <rect x="820" y="287" width="190" height="34" class="pin"/><text x="833" y="310">PB6   LR IN1</text>
+    <rect x="820" y="329" width="190" height="34" class="pin"/><text x="833" y="352">PB7   LR IN2</text>
+    <rect x="820" y="371" width="190" height="34" class="pin"/><text x="833" y="394">PB2/PB3 LR ENC</text>
+
+    <rect x="820" y="445" width="190" height="34" class="pin"/><text x="833" y="468">PB11  RR PWM</text>
+    <rect x="820" y="487" width="190" height="34" class="pin"/><text x="833" y="510">PB8   RR IN1</text>
+    <rect x="820" y="529" width="190" height="34" class="pin"/><text x="833" y="552">PB9   RR IN2</text>
+    <rect x="820" y="571" width="190" height="34" class="pin"/><text x="833" y="594">PB20/PA22 RR ENC</text>
+
+    <rect x="590" y="470" width="190" height="34" class="pin"/><text x="603" y="493">PA16  OLED SCL</text>
+    <rect x="590" y="512" width="190" height="34" class="pin"/><text x="603" y="535">PA17  OLED SDA</text>
+    <rect x="590" y="595" width="190" height="34" class="pin"/><text x="603" y="618">PB17  K3 停止</text>
+    <rect x="590" y="637" width="190" height="34" class="pin"/><text x="603" y="660">PB18  K4 启动</text>
+  </g>
+
+  <rect x="620" y="715" width="360" height="82" rx="12" fill="#fff" stroke="#d32f2f" stroke-width="2"/>
+  <text x="800" y="747" text-anchor="middle" class="head">电源端</text>
+  <text x="800" y="777" text-anchor="middle" class="io">3V3　　5V/USB　　GND</text>
+
+  <!-- Gray sensor -->
+  <rect x="45" y="160" width="405" height="310" class="sensor"/>
+  <text x="247" y="200" text-anchor="middle" class="head">感为 8 路模拟灰度模块</text>
+  <text x="75" y="240" class="io">A0 ───────── PA23</text>
+  <text x="75" y="277" class="io">A1 ───────── PB24</text>
+  <text x="75" y="314" class="io">A2 ───────── PB23</text>
+  <text x="75" y="351" class="io">AO ───────── PA24 / ADC0_CH3</text>
+  <text x="75" y="388" class="io">VCC ──────── 3.3V（推荐）</text>
+  <text x="75" y="425" class="io">GND ──────── GND</text>
+  <path d="M450 252 H590 M450 294 H590 M450 336 H590 M450 378 H590" class="sig"/>
+
+  <!-- OLED -->
+  <rect x="70" y="535" width="350" height="185" class="box"/>
+  <text x="245" y="575" text-anchor="middle" class="head">0.96&quot; OLED（软件 I²C）</text>
+  <text x="100" y="615" class="io">SCL ───── PA16</text><text x="100" y="650" class="io">SDA ───── PA17</text>
+  <text x="100" y="685" class="io">VCC=3.3V　GND=GND</text>
+  <path d="M420 610 H520 V487 H590 M420 646 H535 V529 H590" class="sig"/>
+
+  <!-- keys -->
+  <rect x="70" y="760" width="350" height="150" class="box"/>
+  <text x="245" y="800" text-anchor="middle" class="head">独立按键（低电平有效）</text>
+  <text x="100" y="840" class="io">K3：PB17 ↔ 按键 ↔ GND</text>
+  <text x="100" y="875" class="io">K4：PB18 ↔ 按键 ↔ GND</text>
+  <path d="M420 835 H500 V612 H590 M420 870 H520 V654 H590" class="sig"/>
+
+  <!-- TB6612 -->
+  <rect x="1140" y="150" width="405" height="520" class="motor"/>
+  <text x="1342" y="192" text-anchor="middle" class="head">TB6612 双路电机驱动</text>
+  <text x="1170" y="235" class="io">PWMB (左后 LR) ← PB10</text>
+  <text x="1170" y="272" class="io">BIN1 / BIN2 ← PB6 / PB7</text>
+  <text x="1170" y="322" class="io">PWMA (右后 RR) ← PB11</text>
+  <text x="1170" y="359" class="io">AIN1 / AIN2 ← PB8 / PB9</text>
+  <text x="1170" y="415" class="io">VCC → 主控 3.3V</text>
+  <text x="1170" y="452" class="io">STBY → 3.3V（必须拉高）</text>
+  <text x="1170" y="489" class="io">VM → 电机电池正极</text>
+  <text x="1170" y="526" class="io">GND → 电池负极 + 主控 GND</text>
+  <text x="1170" y="578" class="io">B01/B02 → 左后电机</text>
+  <text x="1170" y="615" class="io">A01/A02 → 右后电机</text>
+  <path d="M1010 262 H1140 M1010 304 H1100 V253 H1140 M1010 346 H1085 V270 H1140" class="sig"/>
+  <path d="M1010 462 H1140 M1010 504 H1100 V340 H1140 M1010 546 H1085 V357 H1140" class="sig"/>
+
+  <!-- encoders/motors -->
+  <rect x="1120" y="720" width="205" height="190" class="box"/>
+  <text x="1222" y="758" text-anchor="middle" class="head">左后 LR</text>
+  <text x="1145" y="798" class="io">电机 ← B01/B02</text>
+  <text x="1145" y="835" class="io">编码 A → PB2</text>
+  <text x="1145" y="872" class="io">编码 B → PB3</text>
+  <rect x="1340" y="720" width="205" height="190" class="box"/>
+  <text x="1442" y="758" text-anchor="middle" class="head">右后 RR</text>
+  <text x="1365" y="798" class="io">电机 ← A01/A02</text>
+  <text x="1365" y="835" class="io">编码 A → PB20</text>
+  <text x="1365" y="872" class="io">编码 B → PA22</text>
+  <path d="M1240 670 V720 M1440 670 V720" class="mot" marker-end="url(#arrowO)"/>
+  <path d="M1120 840 H1060 V388 H1010 M1340 850 H1060 V588 H1010" class="sig dash" marker-end="url(#arrowB)"/>
+
+  <!-- power buses -->
+  <path d="M470 935 H1530" class="gnd"/><text x="480" y="965" class="io">公共 GND：主控、灰度、OLED、TB6612、编码器、电池负极必须共地</text>
+  <path d="M800 797 V935" class="gnd"/><path d="M1340 670 V935" class="gnd"/>
+
+  <rect x="470" y="850" width="550" height="70" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="745" y="878" text-anchor="middle" class="note">⚠ 电机 VM 不接主控 3.3V；建议 VM 入口并联 470–1000 µF 电解电容</text>
+  <text x="745" y="904" text-anchor="middle" class="note">灰度 AO 必须 ≤3.3V；模块若用 5V 供电需确认 AO 电压或加分压</text>
+</svg>

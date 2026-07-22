@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<style>
+.t{font:700 34px 'Microsoft YaHei';fill:#102a43}.s{font:18px 'Microsoft YaHei';fill:#486581}.h{font:700 23px 'Microsoft YaHei';fill:#102a43}.x{font:17px Consolas,'Microsoft YaHei';fill:#102a43}.n{font:16px 'Microsoft YaHei';fill:#334e68}.card{fill:#fff;stroke:#486581;stroke-width:2.5;rx:16}.green{fill:#f1f8e9;stroke:#558b2f}.blue{fill:#e8f4ff;stroke:#1479c9}.orange{fill:#fff3e0;stroke:#ef6c00}.purple{fill:#f3e5f5;stroke:#7b1fa2}.warn{fill:#fff8e1;stroke:#f9a825;stroke-width:2;rx:12}
+</style>
+<rect width="1600" height="1000" fill="#f7fafc"/>
+<text x="800" y="52" text-anchor="middle" class="t">2022 年 C 题主车逐根接线文件</text>
+<text x="800" y="84" text-anchor="middle" class="s">Target：Car-2022-Leader　·　JDY-31 主机　·　主车不接 TOF　·　全部设备必须共地</text>
+
+<rect x="40" y="120" width="360" height="300" class="card green"/>
+<text x="220" y="160" text-anchor="middle" class="h">感为 8 路模拟灰度</text>
+<text x="70" y="205" class="x">VCC → 3V3　 GND → GND</text>
+<text x="70" y="245" class="x">A0  → PA23</text><text x="70" y="285" class="x">A1  → PB24</text>
+<text x="70" y="325" class="x">A2  → PB23</text><text x="70" y="365" class="x">AO  → PA24 / ADC0_CH3</text>
+<text x="70" y="400" class="n">AO 必须 ≤ 3.3 V</text>
+
+<rect x="430" y="120" width="350" height="300" class="card purple"/>
+<text x="605" y="160" text-anchor="middle" class="h">JDY-31（主机模式）</text>
+<text x="460" y="210" class="x">TXD → PB16 / UART2_RX</text>
+<text x="460" y="255" class="x">RXD → PB15 / UART2_TX</text>
+<text x="460" y="300" class="x">GND → 公共 GND</text>
+<text x="460" y="345" class="x">VCC → 按模块标称供电</text>
+<text x="460" y="390" class="n">9600 baud，8N1；禁用 VOFA</text>
+
+<rect x="810" y="120" width="350" height="300" class="card blue"/>
+<text x="985" y="160" text-anchor="middle" class="h">IMU660RA（SPI0）</text>
+<text x="840" y="205" class="x">SCLK → PA12</text><text x="840" y="245" class="x">MISO/POCI → PA13</text>
+<text x="840" y="285" class="x">MOSI/PICO → PA14</text><text x="840" y="325" class="x">CS → PB14</text>
+<text x="840" y="365" class="x">VCC → 3V3　GND → GND</text>
+
+<rect x="1190" y="120" width="370" height="300" class="card"/>
+<text x="1375" y="160" text-anchor="middle" class="h">OLED、按键、蜂鸣器</text>
+<text x="1220" y="202" class="x">OLED SCL/SDA → PA16/PA17</text>
+<text x="1220" y="242" class="x">K1 → PB19　 K2 → PA18</text>
+<text x="1220" y="282" class="x">K3 停车 → PB17</text><text x="1220" y="322" class="x">K4 启动 → PB18</text>
+<text x="1220" y="362" class="x">蜂鸣器信号 → PA27</text><text x="1220" y="400" class="n">按键另一端均接 GND</text>
+
+<rect x="40" y="455" width="740" height="330" class="card orange"/>
+<text x="410" y="495" text-anchor="middle" class="h">TB6612 双路驱动与后轮电机</text>
+<text x="75" y="545" class="x">逻辑：VCC → 3V3　 STBY → 3V3　 GND → 公共 GND</text>
+<text x="75" y="590" class="x">功率：VM → 电机电池正极（严禁接主控 3V3）</text>
+<text x="75" y="640" class="x">左后 LR：PWMB→PB10　BIN1/BIN2→PB6/PB7　B01/B02→电机</text>
+<text x="75" y="690" class="x">右后 RR：PWMA→PB11　AIN1/AIN2→PB8/PB9　A01/A02→电机</text>
+<text x="75" y="745" class="n">VM 入口建议并联 470–1000 µF 电解电容 + 0.1 µF 陶瓷电容</text>
+
+<rect x="810" y="455" width="350" height="330" class="card blue"/>
+<text x="985" y="495" text-anchor="middle" class="h">两路编码器</text>
+<text x="840" y="550" class="x">左后 LR A → PB2</text><text x="840" y="595" class="x">左后 LR B → PB3</text>
+<text x="840" y="650" class="x">右后 RR A → PB20</text><text x="840" y="695" class="x">右后 RR B → PA22</text>
+<text x="840" y="745" class="n">VCC=3V3，GND=公共地</text>
+
+<rect x="1190" y="455" width="370" height="330" class="card"/>
+<text x="1375" y="495" text-anchor="middle" class="h">下载口与主车禁接项</text>
+<text x="1220" y="545" class="x">SWDIO → PA19</text><text x="1220" y="585" class="x">SWCLK → PA20</text>
+<text x="1220" y="640" class="x">TOF：主车不接</text><text x="1220" y="680" class="x">PA0/PA1：跟随车预留</text>
+<text x="1220" y="730" class="x">前轮电机/编码器：不接</text><text x="1220" y="765" class="n">PB15/PB16 不得同时接 VOFA</text>
+
+<rect x="80" y="825" width="1440" height="120" class="warn"/>
+<text x="800" y="862" text-anchor="middle" class="h">上电前必须确认</text>
+<text x="800" y="900" text-anchor="middle" class="x">电池负极、TB6612 GND、主控 GND、灰度/OLED/IMU/JDY-31/编码器 GND 全部共地</text>
+<text x="800" y="930" text-anchor="middle" class="n">先断开电机检查 3V3 与 VM；架空车轮验证 K3 停车、电机方向、编码器方向和 JDY-31 通信</text>
+</svg>

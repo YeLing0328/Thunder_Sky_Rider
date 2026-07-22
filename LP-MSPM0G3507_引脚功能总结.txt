@@ -1,0 +1,228 @@
+================================================================================
+  LP-MSPM0G3507 LaunchPad 引脚复用功能完整总结
+================================================================================
+
+MCU 核心规格
+-----------
+  架构:      Arm 32-bit Cortex-M0+
+  主频:      最高 80MHz
+  存储:      128KB Flash + 32KB SRAM
+  模拟外设:  两个 12-bit 4Msps SAR ADC + 两个零漂移斩波运放(OPA) + 一个通用运放(GPAMP)
+  封装:      LQFP64
+
+板载资源
+-----------
+  调试器:    XDS110-ET (支持 EnergyTrace 功耗分析)
+  晶振:      32.768kHz (LFX) + 40MHz (HFX)
+  按键:      S1 (PA18, 兼 BSL), S2 (PB21), SW1 (PA9/PB23 可选), SW2 (PA16/PA18 可选)
+  LED:       LED1 红色 (PA0), RGB LED 红(PB26)/绿(PB27)/蓝(PB22)
+  传感器:    温度传感器 TMP6131DECT (PB24), 光线传感器 (PA22/PA26/PA27)
+  其他:      SMA 接口 (PB25), QEI 编码器接口 (PA29/PA30/PB14)
+
+
+================================================================================
+一、PA 端口引脚复用表 (PA0 ~ PA31)
+================================================================================
+
+引脚  | 数字功能                    | ADC          | 定时器/PWM    | 通信接口      | 模拟/比较器                           | LaunchPad 用途
+------|----------------------------|--------------|---------------|---------------|---------------------------------------|--------------------------
+PA0   | 5V Open-Drain GPIO         |              |               |               |                                       | J19上拉至3.3V, J4连LED1
+PA1   | 5V Open-Drain GPIO         |              |               |               |                                       | J20上拉至3.3V
+PA2   | ROSC 内部电阻校准           |              |               |               |                                       | 不可用(晶振)
+PA3   | LFXIN                      |              |               |               | 32.768kHz 晶振输入                     | 不可用(晶振)
+PA4   | LFXOUT                     |              |               |               | 32.768kHz 晶振输出                     | 不可用(晶振)
+PA5   | HFXIN                      |              |               |               | 40MHz 晶振输入                         | 不可用(晶振)
+PA6   | HFXOUT                     |              |               |               | 40MHz 晶振输出                         | 不可用(晶振)
+PA7   | GPIO                       |              |               |               |                                       | 下方未焊接区
+PA8   | GPIO                       |              |               | UART1-TX      |                                       | BoosterPack
+PA9   | GPIO (SW1 按键)            |              |               | UART1-RX      |                                       | J14可选 PB23/PA9, BoosterPack
+PA10  | GPIO                       |              |               | UART0-TX      |                                       | XDS UART TX, J21切换
+PA11  | GPIO                       |              |               | UART0-RX      |                                       | XDS UART RX, J22切换
+PA12  | GPIO                       |              |               | CAN-TX        |                                       | BoosterPack
+PA13  | GPIO                       |              |               | CAN-RX        |                                       | BoosterPack
+PA14  | GPIO                       |              |               |               |                                       | 下方未焊接区
+PA15  | DAC 输出                   | ADC1_0       |               |               | RC 滤波 DAC                           | BoosterPack
+PA16  | SW2 按键                   | ADC1_1       |               |               | OPA1-OUT                              | J15可选 PA16/PA18
+PA17  | GPIO                       | ADC1_2       |               |               |                                       | BoosterPack
+PA18  | S1按键/BSL/SW2             | ADC1_3       |               |               | OPA1-IN+, GPAMP-IN-                   | J8连S1/J15选SW2,不建议使用
+PA19  | XDS SWDIO                  |              |               |               |                                       | 不可用(J101连XDS110)
+PA20  | XDS SWCLK                  |              |               |               |                                       | 不可用(J101连XDS110)
+PA21  | VREF-                      | ADC1_7       |               |               | ADC 负基准电压                         | 不可用
+PA22  | 光线传感器                  | ADC0_7       |               |               | OPA0-OUT, GPAMP-OUT, COMP2-IN0+       | J16连光线传感器
+PA23  | VREF+                      |              |               |               | ADC 正基准电压                         | 不可用
+PA24  | GPIO                       | ADC0_3       |               |               |                                       | BoosterPack
+PA25  | GPIO                       | ADC0_2       |               |               | OPA0-IN1+                             | BoosterPack
+PA26  | 光线传感器                  | ADC0_1       |               | CAN-TX        | OPA0-IN0+, GPAMP-IN+, COMP0-IN0+      | J18连光线传感器
+PA27  | 光线传感器                  | ADC0_0       |               | CAN-RX        | OPA0-IN0-, COMP0-IN0-                 | J17连光线传感器
+PA28  | GPIO (PWM)                 |              | TIMA2_C0      |               |                                       | BoosterPack
+PA29  | QEI 接口                   |              | TIMG10_C0     |               |                                       | J12(QEI), 未焊接
+PA30  | QEI 接口                   |              | TIMG10_C1     |               |                                       | J12(QEI), 未焊接
+PA31  | GPIO (PWM)                 |              | TIMA2_C1      |               |                                       | BoosterPack
+
+
+================================================================================
+二、PB 端口引脚复用表 (PB0 ~ PB27)
+================================================================================
+
+引脚  | 数字功能                    | ADC          | 定时器/PWM    | 通信接口      | 模拟/比较器                           | LaunchPad 用途
+------|----------------------------|--------------|---------------|---------------|---------------------------------------|--------------------------
+PB0   | GPIO                       |              |               | SPI1-CS2      |                                       | BoosterPack
+PB1   | GPIO (PWM)                 |              | TIMA1-C1      |               |                                       | BoosterPack
+PB2   | GPIO                       |              |               | I2C1-SCL      |                                       | BoosterPack
+PB3   | GPIO                       |              |               | I2C1-SDA      |                                       | BoosterPack
+PB4   | GPIO (PWM)                 |              | TIMA1-C0      |               |                                       | BoosterPack
+PB5   | GPIO                       |              |               |               |                                       | 下方未焊接区
+PB6   | GPIO                       |              |               | SPI1-CS0      |                                       | BoosterPack
+PB7   | GPIO                       |              |               | SPI1-POCI     | POCI = MISO                           | BoosterPack
+PB8   | GPIO                       |              |               | SPI1-PICO     | PICO = MOSI                           | BoosterPack
+PB9   | GPIO                       |              |               | SPI1-SCK      |                                       | BoosterPack
+PB10  | GPIO                       |              |               |               |                                       | 下方未焊接区
+PB11  | GPIO                       |              |               |               |                                       | 下方未焊接区
+PB12  | GPIO (PWM)                 |              | TIMA0-C2      |               | TIMA1-FAL                             | BoosterPack
+PB13  | GPIO (PWM)                 |              | TIMA0-C3      |               |                                       | BoosterPack
+PB14  | QEI 接口                   |              | TIMG10_IDX    |               |                                       | J12(QEI), 未焊接
+PB15  | GPIO                       |              | TIMG1-C0      | UART2-TX      |                                       | BoosterPack
+PB16  | GPIO                       |              | TIMG1-C1      | UART2-RX      |                                       | BoosterPack
+PB17  | GPIO                       | ADC1_4       |               | SPI1-CS1      |                                       | BoosterPack
+PB18  | GPIO                       | ADC1_5       |               |               |                                       | BoosterPack
+PB19  | GPIO                       | ADC1_6       |               |               |                                       | BoosterPack
+PB20  | GPIO (PWM)                 | ADC0_6       | TIMA0-C2      |               |                                       | BoosterPack
+PB21  | S2 按键                    |              |               |               |                                       | 下方未焊接区
+PB22  | RGB Blue LED               |              |               |               |                                       | J5连LED, 下方未焊接区
+PB23  | SW1 按键                   |              | TIMA0-FAL     |               |                                       | J14可选 PB23/PA9
+PB24  | 温度传感器                  | ADC0_5       |               |               | COMP1-IN1+                            | J9可选 PA26/PB24
+PB25  | SMA 接口                   | ADC0_4       |               |               |                                       | 下方未焊接区
+PB26  | RGB Red LED                |              |               |               |                                       | J6连LED, 下方未焊接区
+PB27  | RGB Green LED              |              |               |               |                                       | J7连LED, 下方未焊接区
+
+
+================================================================================
+三、按功能分类汇总
+================================================================================
+
+【通信接口】
+  UART0  : PA10 (TX), PA11 (RX)          ← 连接 XDS110 调试器, 可用作 Backchannel UART
+  UART1  : PA8 (TX), PA9 (RX)            ← 可用于外部通信
+  UART2  : PB15 (TX), PB16 (RX)          ← 可用于外部通信
+  SPI1   : PB6 (CS0), PB7 (POCI/MISO), PB8 (PICO/MOSI), PB9 (SCK)
+            PB0 (CS2), PB17 (CS1)
+  I2C1   : PB2 (SCL), PB3 (SDA)
+  CAN    : PA12 (TX) / PA13 (RX)          ← 主 CAN 接口
+            PA26 (TX) / PA27 (RX)          ← 与光线传感器复用
+
+【定时器/PWM 输出 — 共 14 路】
+  TIMA0   : PB12 (C2), PB13 (C3), PB20 (C2), PB23 (FAL)
+  TIMA1   : PB1 (C1), PB4 (C0)
+  TIMA2   : PA28 (C0), PA31 (C1)
+  TIMG10  : PA29 (C0), PA30 (C1), PB14 (IDX)    ← 用于 QEI 正交编码器接口
+  TIMG1   : PB15 (C0), PB16 (C1)
+
+【ADC 模拟输入 — 共 16 路】
+  ADC0 (8ch):
+    ADC0_0 → PA27           ADC0_4 → PB25 (SMA)
+    ADC0_1 → PA26           ADC0_5 → PB24 (温度传感器)
+    ADC0_2 → PA25           ADC0_6 → PB20
+    ADC0_3 → PA24           ADC0_7 → PA22 (光线传感器)
+
+  ADC1 (8ch):
+    ADC1_0 → PA15 (DAC)     ADC1_4 → PB17
+    ADC1_1 → PA16           ADC1_5 → PB18
+    ADC1_2 → PA17           ADC1_6 → PB19
+    ADC1_3 → PA18           ADC1_7 → PA21 (VREF-)
+
+【模拟外设 — OPA / GPAMP / COMP】
+  OPA0:
+    IN0+ → PA26            IN1+ → PA25
+    IN0- → PA27            OUT  → PA22
+
+  OPA1:
+    IN+  → PA18            OUT  → PA16
+
+  GPAMP (通用运放):
+    IN+  → PA26            OUT  → PA22
+    IN-  → PA18
+
+  比较器:
+    COMP0-IN0+ → PA26      COMP0-IN0- → PA27
+    COMP1-IN1+ → PB24      COMP2-IN0+ → PA22
+
+【板载外设映射】
+  LED1 (红)    → PA0        RGB LED 红 → PB26
+                              绿 → PB27
+                              蓝 → PB22
+  按键 S1 (BSL) → PA18      S2         → PB21
+  SW1 选择      → PA9 或 PB23 (J14)
+  SW2 选择      → PA16 或 PA18 (J15)
+  光线传感器     → PA22/PA26/PA27 (J16/J17/J18)
+  温度传感器     → PB24 或 PA26 (J9)
+  QEI 编码器     → PA29/PA30/PB14 (J12)
+  SMA 模拟输入   → PB25
+  DAC 输出       → PA15
+  XDS UART       → PA10 (TX) / PA11 (RX)
+  XDS SWD        → PA19 (SWDIO) / PA20 (SWCLK)
+
+
+================================================================================
+四、重要跳线速查表
+================================================================================
+
+跳线   | 功能                          | 默认状态     | 说明
+-------|-------------------------------|-------------|------------------------------------------
+J1/J3  | BoosterPack 引脚排 (40pin)     | —           | 上排
+J2/J4  | BoosterPack 引脚排 (40pin)     | —           | 下排
+J4     | LED1 连接                      | 已安装       | PA0 → LED1, 断开则释放 PA0
+J5     | RGB Blue LED                  | 已安装       | PB22 → LED
+J6     | RGB Red LED                   | 已安装       | PB26 → LED
+J7     | RGB Green LED                 | 已安装       | PB27 → LED
+J8     | S1 按键连接                    | 已安装       | PA18 → S1 (兼 BSL)
+J9     | 温度传感器选择                  | (1)-(2)     | 选择 PA26 或 PB24 连接温度传感器
+J12    | QEI 接口                       | 未焊接       | PA29/PA30/PB14 → QEI
+J14    | SW1 引脚选择                   | (1)-(2) PB23| PB23 或 PA9 连接 SW1
+J15    | SW2 引脚选择                   | (1)-(2) PA16| PA16 或 PA18 连接 SW2
+J16    | 光线传感器 OPA0_OUT            | 已安装       | PA22 → 光线传感器
+J17    | 光线传感器 OPA0_IN0-           | 已安装       | PA27 → 光线传感器
+J18    | 光线传感器 OPA0_IN0+           | 已安装       | PA26 → 光线传感器
+J19    | PA0 上拉                       | (1)-(2) 3.3V| 5V Open-Drain 上拉至 3.3V
+J20    | PA1 上拉                       | (1)-(2) 3.3V| 5V Open-Drain 上拉至 3.3V
+J21    | UART0 TX 选择                  | (1)-(2) XDS | PA10 连接至 XDS UART 或 BoosterPack
+J22    | UART0 RX 选择                  | (1)-(2) XDS | PA11 连接至 XDS UART 或 BoosterPack
+J101   | XDS110 隔离块                  | 已安装       | 断开可释放 PA19(SWDIO)/PA20(SWCLK)
+J102   | XDS110 输出 (调试外部目标)      | 未连接       | 10-pin Cortex-M JTAG
+J103   | 外部调试器输入                  | 未连接       | 10-pin Cortex-M JTAG
+
+
+================================================================================
+五、使用注意事项
+================================================================================
+
+1. 【不可用引脚】PA2(LF osc)、PA3~PA6(晶振)、PA19(SWDIO)、PA20(SWCLK)、
+   PA21(VREF-)、PA23(VREF+) — 这些引脚被板载硬件占用,不建议用作 GPIO。
+
+2. 【PA18 不建议使用】此引脚同时连接 S1 按键和 BSL 启动加载引脚,复用冲突多。
+
+3. 【PA10/PA11】默认连接 XDS110 的 Backchannel UART,如需用作普通 UART0 与外部通信,
+   需通过 J21/J22 跳线切换至 BoosterPack 方向。
+
+4. 【RGB LED】PB22/PB26/PB27 默认连接至 RGB LED (J5/J6/J7),如要用作 GPIO,
+   需断开对应跳线。
+
+5. 【光线传感器】占用 PA22、PA26、PA27 三个引脚 (通过 J16/J17/J18),如需释放这些 GPIO,
+   需断开对应跳线。
+
+6. 【温度传感器】通过 J9 选择连接至 PB24 或 PA26,可根据需要切换或断开。
+
+7. 【QEI 接口】J12 默认未焊接,PA29/PA30/PB14 可用于正交编码器输入 (TIMG10 定时器)。
+
+8. 【CAN 接口】PA12/PA13 是主 CAN 引脚;PA26/PA27 也复用 CAN,但与光线传感器共享。
+
+9. 【5V Open-Drain】PA0/PA1 是 5V 耐压开漏引脚,通过 J19/J20 上拉至 3.3V,
+   可直接驱动需要 5V 电平的设备。
+
+10.【GPAMP 测试电路】板上预留了 GPAMP 测试电路 (R57/R61/R66/R67/C46),
+    可在温度传感器模式和电机控制 (3 ISENs 算法) 之间切换。
+
+================================================================================
+来源:
+  - LP-MSPM0G3507 引脚功能表.xlsx
+  - SLAU873D — MSPM0G3507 LaunchPad Development Kit User's Guide (Rev. D, Oct 2024)
+================================================================================

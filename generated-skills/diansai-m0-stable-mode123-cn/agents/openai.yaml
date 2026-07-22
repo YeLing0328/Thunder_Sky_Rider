@@ -1,0 +1,4 @@
+interface:
+  display_name: "电赛 M0 稳定模式 1-3"
+  short_description: "保护 24diansai-M0 当前稳定的模式1、模式2、模式3，并指导开发后续模式。"
+  default_prompt: "使用这个 skill 盘查当前 24diansai-M0 代码，在不破坏模式1、模式2、模式3稳定行为的前提下开发或修改后续模式。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diansai M0 Stable Mode1/2"
+  short_description: "Protect stable Mode1/2 car code"
+  default_prompt: "Use $diansai-m0-stable-mode12 when adding later modes to 24diansai-M0 without regressing stable Mode1 and Mode2."

@@ -1,0 +1,229 @@
+*** Using Compiler 'V6.7', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'hardwave_spi_oled'
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_adc12.c'
+ArmClang.exe: error: no input files
+compiling dl_adc12.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_aesadv.c'
+ArmClang.exe: error: no input files
+compiling dl_aesadv.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_mathacl.c'
+ArmClang.exe: error: no input files
+compiling dl_mathacl.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_timer.c'
+ArmClang.exe: error: no input files
+compiling dl_timer.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_rtc_common.c'
+ArmClang.exe: error: no input files
+compiling dl_rtc_common.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_common.c'
+ArmClang.exe: error: no input files
+compiling dl_common.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_opa.c'
+ArmClang.exe: error: no input files
+compiling dl_opa.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_crcp.c'
+ArmClang.exe: error: no input files
+compiling dl_crcp.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_keystorectl.c'
+ArmClang.exe: error: no input files
+compiling dl_keystorectl.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_lfss.c'
+ArmClang.exe: error: no input files
+compiling dl_lfss.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_dac12.c'
+ArmClang.exe: error: no input files
+compiling dl_dac12.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_dma.c'
+ArmClang.exe: error: no input files
+compiling dl_dma.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_lcd.c'
+ArmClang.exe: error: no input files
+compiling dl_lcd.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_vref.c'
+ArmClang.exe: error: no input files
+compiling dl_vref.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_crc.c'
+ArmClang.exe: error: no input files
+compiling dl_crc.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_aes.c'
+ArmClang.exe: error: no input files
+compiling dl_aes.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_i2c.c'
+ArmClang.exe: error: no input files
+compiling dl_i2c.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_flashctl.c'
+ArmClang.exe: error: no input files
+compiling dl_flashctl.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_trng.c'
+ArmClang.exe: error: no input files
+compiling dl_trng.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_spi.c'
+ArmClang.exe: error: no input files
+compiling dl_spi.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/m0p/dl_interrupt.c'
+ArmClang.exe: error: no input files
+compiling dl_interrupt.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_uart.c'
+ArmClang.exe: error: no input files
+compiling dl_uart.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/m0p/sysctl/dl_sysctl_mspm0g1x0x_g3x0x.c'
+ArmClang.exe: error: no input files
+compiling dl_sysctl_mspm0g1x0x_g3x0x.c...
+ArmClang.exe: error: no such file or directory: 'D:/ti/CCS/mspm0_sdk_2_05_01_00/source/ti/driverlib/dl_mcan.c'
+ArmClang.exe: error: no input files
+compiling dl_mcan.c...
+compiling glcdfont.c...
+../ndrivers/drv_oled.c(1): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling drv_oled.c...
+../ndrivers/drv_spi.c(1): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling drv_spi.c...
+../ndrivers/ssd1306.c(1): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling ssd1306.c...
+Hal/hal_led.c(1): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_led.c...
+Hal/hal_key.c(1): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_key.c...
+Hal/hal_beep.c(2): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_beep.c...
+Hal/hal_timer.c(2): error: 'ti/driverlib/dl_timerg.h' file not found
+#include <ti/driverlib/dl_timerg.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_timer.c...
+Hal/hal_encode.c(2): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_encode.c...
+Hal/hal_tb6612.c(1): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_tb6612.c...
+Hal/hal_uart.c(1): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_uart.c...
+compiling hal_delay.c...
+compiling hal_motor.c...
+compiling hal_math.c...
+Hal/hal_jy62.c(11): warning: In file included from..../Hal/hal_uart.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_jy62.c...
+compiling hal_pid.c...
+Hal/hal_at24c02.c(14): warning: In file included from..../Hal/hal_at24c02.h(16): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_at24c02.c...
+Hal/hal_gray.c(26): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_gray.c...
+Hal/hal_vofa.c(9): warning: In file included from..../Hal/hal_uart.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling hal_vofa.c...
+compiling zf_common_fifo.c...
+Mt/mt_motor_test.c(10): error: 'ti/driverlib/dl_gpio.h' file not found
+#include "ti/driverlib/dl_gpio.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling mt_motor_test.c...
+Mt/mt_test.c(8): warning: In file included from..../Hal\hal_uart.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling mt_test.c...
+Mt/user_interrupt.c(9): warning: In file included from..../Hal\hal_uart.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling user_interrupt.c...
+assembling startup_mspm0g350x_uvision.s...
+../main.c(8): warning: In file included from...../ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling main.c...
+compiling mt_flag.c...
+../ti_msp_dl_config.c(41): warning: In file included from...../ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling ti_msp_dl_config.c...
+App/app.c(8): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling app.c...
+App/seekfree_assistant.c(2): warning: In file included from..../Hal\hal_uart.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling seekfree_assistant.c...
+le included from App/seekfree_uart.c:12:
+In file included from ./Hal./Hal: fatal error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling seekfree_uart.c...
+Duty/2024DS_Duty.c(10): error: 'ti/driverlib/dl_timerg.h' file not found
+#include <ti/driverlib/dl_timerg.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling 2024DS_Duty.c...
+compiling move_filter.c...
+OS/cpu.c(8): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling cpu.c...
+ZF_IMU/zf_device_imu_interface.c(43): warning: In file included from..../ZF_IMU/zf_device_imu_interface.h(45): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling zf_device_imu_interface.c...
+ZF_IMU/zf_device_imu660rc.c(1): warning: In file included from..../ZF_IMU/zf_device_imu_interface.h(45): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling zf_device_imu660rc.c...
+ZF_IMU/zf_common_debug.c(35): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling zf_common_debug.c...
+compiling OS_System.c...
+ZF_IMU/imu_filter.c(1): warning: In file included from..../ZF_IMU/imu_filter.h(3): warning: In file included from.....\ti_msp_dl_config.h(53): error: 'ti/devices/msp/msp.h' file not found
+#include <ti/devices/msp/msp.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling imu_filter.c...
+compiling zf_common_function.c...
+".\Objects\ncontroller.axf" - 75 Error(s), 0 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:04
